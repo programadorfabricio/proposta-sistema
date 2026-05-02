@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabela de Preços</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --card: #13131a;
+        --border: #1e1e2e;
+        --accent: #00e5a0;
+        --accent2: #0066ff;
+        --text: #f0f0f5;
+        --muted: #6b6b80;
+        --gold: #f5c542;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background-image:
+          radial-gradient(
+            ellipse at 20% 20%,
+            rgba(0, 229, 160, 0.06) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 80%,
+            rgba(0, 102, 255, 0.06) 0%,
+            transparent 60%
+          );
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 56px;
+        animation: fadeDown 0.6s ease both;
+      }
+
+      .tag {
+        display: inline-block;
+        background: rgba(0, 229, 160, 0.1);
+        border: 1px solid rgba(0, 229, 160, 0.3);
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 6px 16px;
+        border-radius: 100px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+
+      h1 span {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 300;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 1100px;
+        margin-bottom: 24px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px 28px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+        animation: fadeUp 0.6s ease both;
+      }
+
+      .card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(0, 229, 160, 0.3);
+      }
+
+      .card.destaque {
+        border-color: var(--accent);
+        background: linear-gradient(145deg, #13131a, #0d1f18);
+      }
+
+      .card.destaque::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+      }
+
+      .badge {
+        display: inline-block;
+        background: var(--accent);
+        color: #000;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 100px;
+        margin-bottom: 20px;
+      }
+
+      .card-icon {
+        font-size: 2rem;
+        margin-bottom: 16px;
+      }
+
+      .card-name {
+        font-family: "Syne", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .card-desc {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-bottom: 24px;
+        line-height: 1.5;
+      }
+
+      .price-block {
+        margin-bottom: 24px;
+      }
+
+      .price-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 4px;
+      }
+
+      .price {
+        font-family: "Syne", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      .price-range {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .features li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.88rem;
+        color: #c0c0d0;
+      }
+
+      .features li::before {
+        content: "✓";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        background: rgba(0, 229, 160, 0.1);
+        border: 1px solid rgba(0, 229, 160, 0.3);
+        border-radius: 6px;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Mensalidade card */
+      .mensalidade {
+        width: 100%;
+        max-width: 1100px;
+        background: linear-gradient(135deg, #0d1520, #0d1f18);
+        border: 1px solid rgba(0, 229, 160, 0.2);
+        border-radius: 20px;
+        padding: 28px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        animation: fadeUp 0.6s 0.4s ease both;
+      }
+
+      .mensalidade-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .mensalidade-icon {
+        font-size: 2rem;
+        background: rgba(0, 229, 160, 0.1);
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(0, 229, 160, 0.2);
+      }
+
+      .mensalidade-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .mensalidade-desc {
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+
+      .mensalidade-price {
+        text-align: right;
+      }
+
+      .mensalidade-price .price {
+        font-size: 2rem;
+      }
+
+      .mensalidade-price .price-range {
+        text-align: right;
+      }
+
+      .note {
+        margin-top: 32px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.8rem;
+        animation: fadeUp 0.6s 0.5s ease both;
+      }
+
+      .note strong {
+        color: var(--gold);
+      }
+
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="tag">Tabela de Preços</div>
+      <h1>Planos para o seu <span>negócio</span></h1>
+      <p class="subtitle">
+        Sistemas feitos para o interior, no preço certo pra você
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <div class="card-name">Básico</div>
+        <div class="card-desc">
+          Ideal para quem quer começar a ter controle do negócio
+        </div>
+        <div class="price-block">
+          <div class="price-label">Implantação</div>
+          <div class="price">R$ 600</div>
+          <div class="price-range">até R$ 800 dependendo do porte</div>
+        </div>
+        <ul class="features">
+          <li>Dashboard completo</li>
+          <li>Controle financeiro</li>
+          <li>Controle de estoque</li>
+          <li>Alerta de reposição</li>
+          <li>Treinamento incluso</li>
+        </ul>
+      </div>
+
+      <div class="card destaque">
+        <div class="badge">⭐ Mais vendido</div>
+        <div class="card-icon">🚀</div>
+        <div class="card-name">Profissional</div>
+        <div class="card-desc">
+          Para quem quer gestão completa das vendas e pedidos
+        </div>
+        <div class="price-block">
+          <div class="price-label">Implantação</div>
+          <div class="price">R$ 1.000</div>
+          <div class="price-range">até R$ 1.500 dependendo do porte</div>
+        </div>
+        <ul class="features">
+          <li>Tudo do Básico</li>
+          <li>Sistema de vendas</li>
+          <li>Pedidos no balcão</li>
+          <li>Controle de acesso</li>
+          <li>Relatórios avançados</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💎</div>
+        <div class="card-name">Completo</div>
+        <div class="card-desc">
+          Solução total para negócios que querem crescer de verdade
+        </div>
+        <div class="price-block">
+          <div class="price-label">Implantação</div>
+          <div class="price">R$ 1.500</div>
+          <div class="price-range">até R$ 2.500 dependendo do porte</div>
+        </div>
+        <ul class="features">
+          <li>Tudo do Profissional</li>
+          <li>Delivery integrado</li>
+          <li>Múltiplos usuários</li>
+          <li>Integração WhatsApp</li>
+          <li>Suporte prioritário</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mensalidade">
+      <div class="mensalidade-left">
+        <div class="mensalidade-icon">🔧</div>
+        <div>
+          <div class="mensalidade-title">Manutenção Mensal</div>
+          <div class="mensalidade-desc">
+            Suporte contínuo + atualizações + atendimento via WhatsApp (seg–sex)
+          </div>
+        </div>
+      </div>
+      <div class="mensalidade-price">
+        <div class="price-label">A partir de</div>
+        <div class="price">
+          R$ 150<span style="font-size: 1rem; color: var(--muted)">/mês</span>
+        </div>
+        <div class="price-range">até R$ 200/mês</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>🎁 Desconto de inauguração:</strong> primeiros 3 clientes da
+      região ganham condições especiais. Fale comigo!
+    </div>
+  </body>
+</html>
